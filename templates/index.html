@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DebateAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="home-page">
+
+  <div class="home-container">
+    <div class="badge">Powered by Groq AI</div>
+    <h1 class="logo">DEBATE<span>AI</span></h1>
+    <p class="tagline">Pick a topic. Take a side. Defend it.</p>
+
+    <form action="/debate" method="GET" class="debate-form">
+      <div class="input-group">
+        <label>What's the topic?</label>
+        <input type="text" name="topic" placeholder="e.g. Social media does more harm than good"
+               required autocomplete="off"/>
+      </div>
+
+      <div class="input-group">
+        <label>Your stance</label>
+        <div class="stance-options">
+          <label class="stance-card">
+            <input type="radio" name="stance" value="For" required/>
+            <span>👍 For</span>
+          </label>
+          <label class="stance-card">
+            <input type="radio" name="stance" value="Against"/>
+            <span>👎 Against</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="start-btn">Start Debate →</button>
+    </form>
+  </div>
+
+</body>
+</html>

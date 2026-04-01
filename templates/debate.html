@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Debate: {{ topic }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="debate-page">
+
+  <header class="debate-header">
+    <a href="/" class="back-link">← New Topic</a>
+    <div class="debate-meta">
+      <span class="topic-pill">{{ topic }}</span>
+      <span class="stance-pill">You: {{ stance }}</span>
+    </div>
+  </header>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="message ai-message">
+      <div class="avatar">AI</div>
+      <div class="bubble">
+        I'm ready to debate. You're arguing <strong>{{ stance }}</strong> on <em>"{{ topic }}"</em>. 
+        Make your opening argument — I'll counter it!
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-bar">
+    <textarea id="userInput" placeholder="Type your argument..." rows="1"></textarea>
+    <button id="sendBtn" onclick="sendMessage()">Send</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script>
+    const TOPIC  = "{{ topic }}";
+    const STANCE = "{{ stance }}";
+  </script>
+
+</body>
+</html>
